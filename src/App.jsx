@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useReducer, createContext, useContext } fr
 // KAWIARNIA NA CHMURZE — Cloud Café • 8 Languages • TON
 // ═══════════════════════════════════════════════════════════
 
-const DEV_WALLET = "UQBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+const DEV_WALLET = "UQA50gOdRw2c2brVVu76xkp0RUtWr4R5pxB3_Q2JzPQNGZn0";
 
 // ─── i18n SYSTEM ─────────────────────────────────────────
 const LANGS = [
