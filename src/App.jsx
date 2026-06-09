@@ -176,14 +176,20 @@ const INIT={coins:30,cafeLv:1,inv:{coffee:3,milk:2,lemon:0,honey:0,cream:0,dust:
 
 // ─── STYLES ──────────────────────────────────────────────
 const CSS=`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Noto+Sans+JP:wght@400;600&display=swap');
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Quicksand','Noto Sans SC','Noto Sans KR','Noto Sans JP',sans-serif;color:#4a3728;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+body{font-family:'Quicksand','Noto Sans SC','Noto Sans KR','Noto Sans JP',sans-serif;color:#4a3728;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes fi{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-@keyframes su{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes su{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes cb{0%{transform:scale(1)}40%{transform:translateY(-16px) scale(1.15)}100%{transform:scale(1)}}
 @keyframes dr{0%{transform:translateX(-80px);opacity:0}10%{opacity:.5}90%{opacity:.5}100%{transform:translateX(calc(100vw+80px));opacity:0}}
 @keyframes tp{0%,100%{box-shadow:0 0 0 0 rgba(0,152,234,.35)}70%{box-shadow:0 0 0 10px rgba(0,152,234,0)}}
-@keyframes bw{0%{opacity:.8;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-25px) scale(1.4)}}`;
+@keyframes bw{0%{opacity:.8;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-25px) scale(1.4)}}
+.tap{transition:transform 160ms var(--ease-out),box-shadow 200ms var(--ease-out),filter 200ms var(--ease-out)}
+.tap:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.tap:not(:active):hover{transform:translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:80ms!important}.tap:not(:active):hover{transform:none}.tap:active{transform:scale(.99)}}`;
 
 // ─── LANG CONTEXT ────────────────────────────────────────
 const LangCtx = createContext("en");
@@ -204,10 +210,10 @@ const achC = (id, lang) => ACH_N[id]?.c?.[lang] || ACH_N[id]?.c?.en || "";
 const Cl=({p,d})=><div style={{position:"absolute",top:p,left:0,fontSize:40,opacity:.35,animation:`dr ${22+d*5}s linear ${d}s infinite`,pointerEvents:"none",zIndex:0}}>☁️</div>;
 const BG=({ch,v})=>{const g={day:"linear-gradient(180deg,#7ec8e3,#aed9ea 30%,#d4eaf7 60%,#fef9ef)",warm:"linear-gradient(180deg,#f7c59f,#f4d9c6 30%,#fef3e8 60%,#fff9f0)",isl:"linear-gradient(180deg,#89CFF0,#b8e0f7 40%,#e8f4f8)"};
 return<div style={{width:"100vw",height:"100vh",background:g[v||"day"],position:"relative",overflow:"hidden",display:"flex",flexDirection:"column"}}><Cl p="6%" d={0}/><Cl p="18%" d={4}/><Cl p="28%" d={9}/>{ch}</div>};
-const B=({ch,oc,c,sm,dis,gl,s})=><button onClick={dis?undefined:oc} style={{fontFamily:"inherit",fontSize:sm?13:15,fontWeight:600,padding:sm?"8px 16px":"12px 24px",borderRadius:20,border:"2px solid rgba(255,255,255,.4)",background:dis?"#ccc":(c||"linear-gradient(135deg,#e8a87c,#d4a574)"),color:"#fff",cursor:dis?"not-allowed":"pointer",boxShadow:gl?"0 4px 15px rgba(232,168,124,.4)":"0 3px 10px rgba(74,55,40,.12)",transition:"all .2s",opacity:dis?.6:1,textShadow:"0 1px 2px rgba(0,0,0,.15)",...s}}>{ch}</button>;
-const TB=({ch,oc,sm,dis})=><button onClick={dis?undefined:oc} style={{fontFamily:"inherit",fontSize:sm?12:14,fontWeight:700,padding:sm?"6px 14px":"10px 20px",borderRadius:16,border:"2px solid rgba(0,152,234,.3)",background:dis?"#ccc":"linear-gradient(135deg,#0098EA,#0077b8)",color:"#fff",cursor:dis?"not-allowed":"pointer",boxShadow:"0 3px 12px rgba(0,152,234,.3)",transition:"all .2s",opacity:dis?.6:1,animation:dis?"none":"tp 2s infinite"}}>{ch}</button>;
-const C=({ch,s,oc})=><div onClick={oc} style={{background:"rgba(255,255,255,.85)",backdropFilter:"blur(10px)",borderRadius:18,padding:16,boxShadow:"0 4px 20px rgba(74,55,40,.12),inset 0 1px 0 rgba(255,255,255,.8)",border:"1px solid rgba(255,255,255,.6)",cursor:oc?"pointer":"default",animation:"fi .4s ease-out",...s}}>{ch}</div>;
-const TT=({ch,sub})=><div style={{textAlign:"center",marginBottom:14,animation:"fi .5s"}}><h2 style={{fontFamily:"'Playfair Display',serif",fontSize:24,fontWeight:700,color:"#7c5e47",marginBottom:4}}>{ch}</h2>{sub&&<p style={{fontSize:12,color:"#7c6a5a",fontWeight:500}}>{sub}</p>}</div>;
+const B=({ch,oc,c,sm,dis,gl,s})=><button className={dis?undefined:"tap"} onClick={dis?undefined:oc} style={{fontFamily:"inherit",fontSize:sm?13:15,fontWeight:600,padding:sm?"8px 16px":"12px 24px",borderRadius:20,border:"2px solid rgba(255,255,255,.4)",background:dis?"#ccc":(c||"linear-gradient(135deg,#e8a87c,#d4a574)"),color:"#fff",cursor:dis?"not-allowed":"pointer",boxShadow:gl?"0 4px 15px rgba(232,168,124,.4)":"0 3px 10px rgba(74,55,40,.12)",opacity:dis?.6:1,textShadow:"0 1px 2px rgba(0,0,0,.15)",...s}}>{ch}</button>;
+const TB=({ch,oc,sm,dis})=><button className={dis?undefined:"tap"} onClick={dis?undefined:oc} style={{fontFamily:"inherit",fontSize:sm?12:14,fontWeight:700,padding:sm?"6px 14px":"10px 20px",borderRadius:16,border:"2px solid rgba(0,152,234,.3)",background:dis?"#ccc":"linear-gradient(135deg,#0098EA,#0077b8)",color:"#fff",cursor:dis?"not-allowed":"pointer",boxShadow:"0 3px 12px rgba(0,152,234,.3)",opacity:dis?.6:1,animation:dis?"none":"tp 2s infinite"}}>{ch}</button>;
+const C=({ch,s,oc})=><div onClick={oc} className={oc?"tap":undefined} style={{background:"rgba(255,255,255,.85)",backdropFilter:"blur(10px)",borderRadius:18,padding:16,boxShadow:"0 4px 20px rgba(74,55,40,.12),inset 0 1px 0 rgba(255,255,255,.8)",border:"1px solid rgba(255,255,255,.6)",cursor:oc?"pointer":"default",animation:"fi .4s var(--ease-out)",...s}}>{ch}</div>;
+const TT=({ch,sub})=><div style={{textAlign:"center",marginBottom:14,animation:"fi .5s var(--ease-out)"}}><h2 style={{fontFamily:"'Playfair Display',serif",fontSize:24,fontWeight:700,color:"#7c5e47",marginBottom:4}}>{ch}</h2>{sub&&<p style={{fontSize:12,color:"#7c6a5a",fontWeight:500}}>{sub}</p>}</div>;
 
 const HUD=({coins,scr,go,wa,lang,setLang})=>{
   const[lp,setLp]=useState(false);
@@ -218,11 +224,11 @@ const HUD=({coins,scr,go,wa,lang,setLang})=>{
     </div>
     <div style={{display:"flex",gap:5}}>
       {[{k:"cafe",e:"🏠"},{k:"map",e:"🗺️"},{k:"inv",e:"🎒"},{k:"craft",e:"⚗️"},{k:"shop",e:"💎"},{k:"wall",e:"💳"}].map(({k,e})=>
-        <button key={k} onClick={()=>go(k)} style={{width:32,height:32,borderRadius:9,border:scr===k?"2px solid #e8a87c":"1px solid rgba(255,255,255,.5)",background:scr===k?"#fff5e1":"rgba(255,255,255,.85)",fontSize:15,cursor:"pointer",boxShadow:"0 2px 6px rgba(74,55,40,.12)",display:"flex",alignItems:"center",justifyContent:"center"}}>{e}</button>)}
+        <button key={k} className="tap" onClick={()=>go(k)} style={{width:32,height:32,borderRadius:9,border:scr===k?"2px solid #e8a87c":"1px solid rgba(255,255,255,.5)",background:scr===k?"#fff5e1":"rgba(255,255,255,.85)",fontSize:15,cursor:"pointer",boxShadow:"0 2px 6px rgba(74,55,40,.12)",display:"flex",alignItems:"center",justifyContent:"center"}}>{e}</button>)}
       <div style={{position:"relative"}}>
-        <button onClick={()=>setLp(!lp)} style={{width:32,height:32,borderRadius:9,border:"1px solid rgba(255,255,255,.5)",background:lp?"#fff5e1":"rgba(255,255,255,.85)",fontSize:14,cursor:"pointer",boxShadow:"0 2px 6px rgba(74,55,40,.12)",display:"flex",alignItems:"center",justifyContent:"center"}}>{LANGS.find(l=>l.code===lang)?.flag||"🌐"}</button>
-        {lp&&<div style={{position:"absolute",right:0,top:38,background:"#fff",borderRadius:14,boxShadow:"0 8px 30px rgba(0,0,0,.15)",padding:6,zIndex:200,minWidth:140}}>
-          {LANGS.map(l=><button key={l.code} onClick={()=>{setLang(l.code);setLp(false)}} style={{display:"flex",alignItems:"center",gap:8,width:"100%",padding:"8px 12px",border:"none",background:lang===l.code?"rgba(232,168,124,.15)":"transparent",borderRadius:10,cursor:"pointer",fontSize:13,fontWeight:lang===l.code?700:500,fontFamily:"inherit",color:"#4a3728"}}><span>{l.flag}</span>{l.name}</button>)}
+        <button className="tap" onClick={()=>setLp(!lp)} style={{width:32,height:32,borderRadius:9,border:"1px solid rgba(255,255,255,.5)",background:lp?"#fff5e1":"rgba(255,255,255,.85)",fontSize:14,cursor:"pointer",boxShadow:"0 2px 6px rgba(74,55,40,.12)",display:"flex",alignItems:"center",justifyContent:"center"}}>{LANGS.find(l=>l.code===lang)?.flag||"🌐"}</button>
+        {lp&&<div style={{position:"absolute",right:0,top:38,background:"#fff",borderRadius:14,boxShadow:"0 8px 30px rgba(0,0,0,.15)",padding:6,zIndex:200,minWidth:140,transformOrigin:"top right",animation:"fi .18s var(--ease-out)"}}>
+          {LANGS.map(l=><button key={l.code} className="tap" onClick={()=>{setLang(l.code);setLp(false)}} style={{display:"flex",alignItems:"center",gap:8,width:"100%",padding:"8px 12px",border:"none",background:lang===l.code?"rgba(232,168,124,.15)":"transparent",borderRadius:10,cursor:"pointer",fontSize:13,fontWeight:lang===l.code?700:500,fontFamily:"inherit",color:"#4a3728"}}><span>{l.flag}</span>{l.name}</button>)}
         </div>}
       </div>
     </div>
